@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="My Day">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>My Day</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">ТВОЙ ЛИЧНЫЙ ОРГАНАЙЗЕР</div>
+        <h1>My Day<span class="dot">.</span></h1>
+      </div>
+      <div class="date-pill" id="todayDate"></div>
+    </header>
+
+    <section class="progress-card">
+      <div class="progress-copy">
+        <div class="eyebrow">ТВОЙ ПРОГРЕСС</div>
+        <div><strong id="progressText">0 из 0</strong><span> задач выполнено</span></div>
+      </div>
+      <div class="progress-ring" id="progressRing"><span id="progressPct">0%</span></div>
+    </section>
+
+    <nav class="tabs" aria-label="Разделы">
+      <button class="tab active" data-tab="today">Сегодня</button>
+      <button class="tab" data-tab="planned">Запланировано</button>
+      <button class="tab" data-tab="notes">Заметки</button>
+    </nav>
+
+    <section id="todayView" class="view">
+      <div class="section-heading">
+        <div><div class="eyebrow">ТВОЙ ПЛАН</div><h2>Сегодня</h2></div>
+        <button class="small-add" id="addTodayBtn" aria-label="Добавить задачу">＋</button>
+      </div>
+      <div id="todayGroups"></div>
+    </section>
+
+    <section id="plannedView" class="view hidden">
+      <div class="section-heading">
+        <div><div class="eyebrow">НЕ ЗАБУДЬ</div><h2>Запланировано</h2></div>
+        <button class="small-add" id="addPlannedBtn" aria-label="Добавить задачу">＋</button>
+      </div>
+      <div id="plannedList"></div>
+    </section>
+
+    <section id="notesView" class="view hidden">
+      <div class="section-heading">
+        <div><div class="eyebrow">МЫСЛИ И ИДЕИ</div><h2>Заметки</h2></div>
+        <button class="small-add" id="addNoteBtn" aria-label="Добавить заметку">＋</button>
+      </div>
+      <div id="notesList"></div>
+    </section>
+
+    <footer><span class="offline-dot"></span> Данные хранятся на этом устройстве</footer>
+  </main>
+
+  <dialog id="taskDialog">
+    <form method="dialog" id="taskForm">
+      <div class="dialog-top"><h3 id="taskDialogTitle">Новая задача</h3><button class="close" value="cancel" aria-label="Закрыть">×</button></div>
+      <label>Что нужно сделать?<input id="taskTitle" maxlength="100" placeholder="Например, повторить конспект" required></label>
+      <label>Когда?<input id="taskDate" type="date" required></label>
+      <label>Время дня
+        <select id="taskSection"><option value="morning">Утро</option><option value="day">День</option><option value="evening">Вечер</option></select>
+      </label>
+      <div class="dialog-actions"><button class="primary" id="saveTask" value="default">Сохранить задачу</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="noteDialog">
+    <form method="dialog" id="noteForm">
+      <div class="dialog-top"><h3>Новая заметка</h3><button class="close" value="cancel" aria-label="Закрыть">×</button></div>
+      <label>Заголовок<input id="noteTitle" maxlength="80" placeholder="Например, Идеи" required></label>
+      <label>Текст<textarea id="noteBody" rows="5" placeholder="Запиши, чтобы не забыть…"></textarea></label>
+      <div class="dialog-actions"><button class="primary" id="saveNote" value="default">Сохранить заметку</button></div>
+    </form>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
